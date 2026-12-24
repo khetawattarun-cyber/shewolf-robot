@@ -2,8 +2,9 @@
 //   node visit.js            the site        BASE=http://localhost:8766 node visit.js   a local copy
 const {chromium}=require('playwright');
 const BASE=process.env.BASE||'https://shewolfoptiontrader.com';
+// add ['/terminal',/terminal/i] once v69 is deployed
 // page, and what a visitor must see there
-const KEY=[['/',/SheWolf/i],['/chart',null,'canvas'],['/option-desk',/option/i],['/model-desks',/desk/i],['/big-investors',/investor/i],['/terminal',/terminal/i],['/indicators',/indicator/i],['/us-stocks',/stock/i]];
+const KEY=[['/',/SheWolf/i],['/chart',null,'canvas'],['/option-desk',/option/i],['/model-desks',/desk/i],['/big-investors',/investor/i],['/indicators',/indicator/i],['/us-stocks',/stock/i]];
 const MORE=[['/academy',/course|lesson/i],['/sector-cycle',/sector/i],['/market-cockpit',/market/i],['/commodity-desk',/commodity/i],['/crypto-desk',/crypto/i],['/deep-dive',/deep dive/i],['/whats-new',/new/i],['/economic-calendar',/calendar/i],['/coins',/coin/i]];
 const NOISE=/ResizeObserver|Script error\.?$|Load failed$|NetworkError/i;
 (async()=>{const h=new Date().getUTCHours(),all=process.env.ALL||new Date().getUTCMinutes()<30,list=all?KEY.concat(MORE):KEY,bad=[],br=await chromium.launch();
